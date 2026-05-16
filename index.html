@@ -1,0 +1,687 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .port {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff5f7;
+    min-height: 100vh;
+    color: #3a1a2e;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #fde8f0 0%, #ede0f7 40%, #fce4ec 100%);
+    padding: 60px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(206,138,188,0.18);
+    top: -80px; right: -60px;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(180,149,220,0.15);
+    bottom: -40px; left: 30px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(210,120,170,0.18);
+    color: #9c3d7a;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #4a1040;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #b5478a;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: #7a4060;
+    margin-bottom: 28px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    background: #c0548a;
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: #9c3d7a;
+    border: 1.5px solid #d490b8;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #e8c8d8;
+    border-top: 1px solid #e8c8d8;
+  }
+
+  .stat-box {
+    background: #fff0f5;
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #9c3d7a;
+    font-weight: 500;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: #b07090;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .section {
+    padding: 40px 48px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #c078a8;
+    font-weight: 500;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #e8c0d8, transparent);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .edu-card {
+    background: linear-gradient(145deg, #fff0f6, #f5e8ff);
+    border: 1px solid #ecc0d8;
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, #e06fa8, #a868c8);
+  }
+
+  .edu-badge {
+    font-size: 10px;
+    background: rgba(190,100,150,0.15);
+    color: #9c3d7a;
+    padding: 3px 10px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .edu-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #b5478a;
+    font-weight: 500;
+  }
+
+  .edu-inst {
+    font-size: 13px;
+    color: #7a4060;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  .edu-year {
+    font-size: 11px;
+    color: #c090b0;
+    margin-top: 6px;
+  }
+
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-pill {
+    background: linear-gradient(135deg, #fce4f0, #ede0f7);
+    border: 1px solid #ddb8d0;
+    color: #7a3060;
+    font-size: 13px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-weight: 400;
+  }
+
+  .skill-pill.core {
+    background: linear-gradient(135deg, #e8c0dc, #d0a8f0);
+    border-color: #c090c8;
+    color: #4a1860;
+    font-weight: 500;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .proj-card {
+    background: #fff8fb;
+    border: 1px solid #ecc8dc;
+    border-radius: 16px;
+    padding: 22px;
+    position: relative;
+  }
+
+  .proj-card.featured {
+    background: linear-gradient(145deg, #fce8f4, #efe0f8);
+    border-color: #d8a8c8;
+    grid-column: 1 / -1;
+  }
+
+  .proj-tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #b878a8;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .proj-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #4a1040;
+    margin-bottom: 8px;
+  }
+
+  .proj-desc {
+    font-size: 13px;
+    color: #7a5068;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+
+  .tech-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-chip {
+    font-size: 11px;
+    background: rgba(190,120,168,0.12);
+    color: #8c3870;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .cert-card {
+    background: #fff5f9;
+    border: 1px solid #eac0d5;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cert-org {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #c090b0;
+    font-weight: 500;
+  }
+
+  .cert-name {
+    font-size: 13px;
+    color: #5a2848;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .cert-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #b5478a;
+    margin-top: 2px;
+  }
+
+  .cert-date {
+    font-size: 11px;
+    color: #c8a0b8;
+  }
+
+  .achieve-card {
+    background: linear-gradient(135deg, #fde0f0 0%, #ede0ff 100%);
+    border: 1px solid #ddb8e8;
+    border-radius: 20px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .achieve-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, #e070b0, #a868d0);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .achieve-icon i {
+    font-size: 28px;
+    color: #fff;
+  }
+
+  .achieve-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #9c2870;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .achieve-desc {
+    font-size: 13px;
+    color: #7a3860;
+    margin-top: 4px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .internship-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .intern-card {
+    background: #fff5fa;
+    border: 1px solid #eac0d8;
+    border-radius: 16px;
+    padding: 20px;
+    border-left: 4px solid #d070a8;
+  }
+
+  .intern-role {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c078a8;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .intern-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #4a1040;
+    margin-bottom: 6px;
+  }
+
+  .intern-desc {
+    font-size: 13px;
+    color: #7a5068;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .footer {
+    background: linear-gradient(135deg, #4a1040, #2e1060);
+    padding: 32px 48px;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #f5c8e0;
+    margin-bottom: 8px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .footer-link {
+    color: #d8a0c8;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e8c0d8, transparent);
+    margin: 0 48px;
+  }
+
+  .hackathon-band {
+    background: linear-gradient(135deg, #f5e0ff, #ffe0f0);
+    border: 1px solid #ddb8f0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hackathon-band i {
+    font-size: 28px;
+    color: #9848c8;
+  }
+
+  .hack-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #4a1060;
+  }
+
+  .hack-sub {
+    font-size: 12px;
+    color: #9868b8;
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  .section-alt {
+    background: linear-gradient(180deg, #fff5f7, #fff0fb);
+  }
+</style>
+
+<div class="port">
+
+  <div class="hero">
+    <div class="hero-tag">Portfolio · 2027 Graduate · VVIT</div>
+    <h1>Hima Bindu<br><em>Gajendra</em></h1>
+    <p class="hero-sub">Java Developer · Full-Stack Builder · Data Analyst · CSE @ VVIT</p>
+    <div class="hero-links">
+      <button class="btn-primary" onclick="sendPrompt('Write a cover letter for Hima Bindu for Kaar Technologies SAP role')">Generate cover letter ↗</button>
+      <button class="btn-ghost" onclick="sendPrompt('What makes Hima Bindu stand out for the Kaar Technologies role?')">Strengths analysis ↗</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-num">10.0</span>
+      <span class="stat-label">SSC GPA</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">89.9%</span>
+      <span class="stat-label">Intermediate</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">7.9</span>
+      <span class="stat-label">B.Tech CGPA</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">Top 8%</span>
+      <span class="stat-label">ATF 2025 · 2.5L students</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Education</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-badge">SSC · 2020–2021</span>
+        <div class="edu-score">10.0 GPA</div>
+        <div class="edu-inst">Sri Chaitanya School</div>
+        <div class="edu-year">AP Board of Education</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-badge">Intermediate · 2021–2023</span>
+        <div class="edu-score">89.9%</div>
+        <div class="edu-inst">Sri Chaitanya College</div>
+        <div class="edu-year">BIEA, Andhra Pradesh</div>
+      </div>
+      <div class="edu-card">
+        <span class="edu-badge">B.Tech CSE · 2023–2027</span>
+        <div class="edu-score">7.9 CGPA</div>
+        <div class="edu-inst">VVIT University</div>
+        <div class="edu-year">Pursuing · No arrears</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-label">Skills & Technologies</div>
+    <div class="skills-wrap">
+      <span class="skill-pill core">Java</span>
+      <span class="skill-pill core">Python</span>
+      <span class="skill-pill core">C</span>
+      <span class="skill-pill">HTML · CSS · JavaScript</span>
+      <span class="skill-pill">React</span>
+      <span class="skill-pill">Node.js</span>
+      <span class="skill-pill">Spring Boot</span>
+      <span class="skill-pill">Flutter</span>
+      <span class="skill-pill core">SQL · PostgreSQL</span>
+      <span class="skill-pill">MongoDB</span>
+      <span class="skill-pill">OpenCV</span>
+      <span class="skill-pill">Git</span>
+      <span class="skill-pill">AWS Cloud</span>
+      <span class="skill-pill">Data Structures & Algorithms</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section section-alt">
+    <div class="section-label">Projects</div>
+    <div class="projects-grid">
+      <div class="proj-card featured">
+        <div class="proj-tag">Flagship · In Progress</div>
+        <div class="proj-name">Student Attendance Management System</div>
+        <div class="proj-desc">A face recognition–based attendance system that automates tracking by analyzing class photographs. Engineered a full pipeline — from facial detection using OpenCV & Python dlib, to React dashboards for students and lecturers, to RESTful Node.js APIs and a PostgreSQL schema supporting multi-class, multi-student querying.</div>
+        <div class="tech-chips">
+          <span class="tech-chip">OpenCV</span>
+          <span class="tech-chip">Python dlib</span>
+          <span class="tech-chip">React</span>
+          <span class="tech-chip">Node.js</span>
+          <span class="tech-chip">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-tag">Mobile · Emergency Tech</div>
+        <div class="proj-name">VitalCode — Medical QR App</div>
+        <div class="proj-desc">Flutter app that stores critical health data (blood type, allergies, emergency contacts) and makes it instantly scannable via QR code for first responders. Built for real high-pressure scenarios.</div>
+        <div class="tech-chips">
+          <span class="tech-chip">Flutter</span>
+          <span class="tech-chip">QR Code</span>
+          <span class="tech-chip">UI/UX</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-tag">Full-Stack · Productivity</div>
+        <div class="proj-name">To-Do List Web App</div>
+        <div class="proj-desc">Full-stack task manager with a JavaScript frontend and Spring Boot REST backend, backed by MySQL for persistent storage. Handles task creation, editing, and deletion seamlessly.</div>
+        <div class="tech-chips">
+          <span class="tech-chip">Spring Boot</span>
+          <span class="tech-chip">MySQL</span>
+          <span class="tech-chip">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-label">Internships</div>
+    <div class="internship-row">
+      <div class="intern-card">
+        <div class="intern-role">Data Analyst Intern</div>
+        <div class="intern-company">InnerWhispers</div>
+        <div class="intern-desc">Worked with a startup to analyze user data, identify behavioral patterns, and support data-driven decisions using Python and SQL. Gained hands-on experience with real-world messy datasets and insight generation.</div>
+      </div>
+      <div class="intern-card">
+        <div class="intern-role">Data Analyst Intern</div>
+        <div class="intern-company">Government-Sponsored Program</div>
+        <div class="intern-desc">Participated in a government-sponsored data analytics initiative, working on structured datasets at an organizational scale. Applied Python analytics tools and reinforced understanding of data pipelines and reporting.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section section-alt">
+    <div class="section-label">Certifications</div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <span class="cert-org">NPTEL · IIT Madras · Elite</span>
+        <span class="cert-name">Data Science for Engineers</span>
+        <span class="cert-score">63%</span>
+        <span class="cert-date">Jan – Mar 2026 · 8 weeks</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">NPTEL · IIT Roorkee</span>
+        <span class="cert-name">Data Analytics with Python</span>
+        <span class="cert-score">49%</span>
+        <span class="cert-date">Jan – Apr 2026 · 12 weeks</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">NPTEL · IIT Gandhinagar</span>
+        <span class="cert-name">Competitive Programming</span>
+        <span class="cert-score">58%</span>
+        <span class="cert-date">Jul – Oct 2025 · 12 weeks</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">AWS Academy</span>
+        <span class="cert-name">Cloud Foundations Training Badge</span>
+        <span class="cert-score">20 hrs</span>
+        <span class="cert-date">March 2026</span>
+      </div>
+      <div class="cert-card">
+        <span class="cert-org">CodeChef</span>
+        <span class="cert-name">500 Difficulty Rating — All Problems</span>
+        <span class="cert-score">✓ Done</span>
+        <span class="cert-date">March 2026</span>
+      </div>
+      <div class="cert-card" style="background: linear-gradient(145deg, #fce0f0, #ede0ff); border-color: #d8b0e8;">
+        <span class="cert-org">AlgoUniversity · National</span>
+        <span class="cert-name">Tech Fellowship 2025 — Certificate of Merit</span>
+        <span class="cert-score" style="color:#7830a8;">Top 8%</span>
+        <span class="cert-date">Out of 2,50,000 participants</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-label">Hackathon</div>
+    <div class="hackathon-band">
+      <i class="ti ti-trophy" aria-hidden="true"></i>
+      <div>
+        <div class="hack-title">Hack the Thought 2026 — VVIT</div>
+        <div class="hack-sub">Organized by E-Cell VVIT & Institution's Innovation Council (IIC) · January 24 & 28, 2026 · Participation Certificate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-name">Hima Bindu Gajendra</div>
+    <div style="font-size: 13px; color: #c8a0c0; font-weight: 300;">himabindugajendra@gmail.com · +91 91005 93415 · Andhra Pradesh, India</div>
+    <div class="footer-links">
+      <a class="footer-link" href="https://linkedin.com/in/hima-bindu-g-98a062349/">LinkedIn</a>
+      <a class="footer-link" href="https://github.com/himabindu-30">GitHub</a>
+    </div>
+    <div style="font-size: 11px; color: #9878a8; margin-top: 20px; letter-spacing: 1px;">VVIT · CSE · 2023 – 2027 · Open to relocation · Chennai ready</div>
+  </div>
+
+</div>
